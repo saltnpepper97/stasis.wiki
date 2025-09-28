@@ -1,4 +1,3 @@
-# Configuration
 Stasis uses a configuration file written in [RUNE](https://github.com/saltnpepper97/rune-cfg.git), a simple but effective configuration language designed for clarity and ease of use
 
 ## Configuration File Location
