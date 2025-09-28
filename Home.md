@@ -26,7 +26,7 @@ Stasis integrates with each compositor's **native IPC Protocol** to detect apps 
 | Hyprland | ✅ Supported |
 | Others | ❌ Not yet (contributions welcome!) see [CONTRIBUTING]() for details |
 
-## Getting Started
+## Running Stasis
 ### Running Manually
 ``` 
 stasis 
