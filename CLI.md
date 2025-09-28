@@ -1,4 +1,3 @@
-# Command Line Tool
 Stasis uses [clap](https://docs.rs/clap/latest/clap/) for proccessing command line arguments.
 
 ## Options
