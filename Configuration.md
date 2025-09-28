@@ -137,7 +137,7 @@ end
 - `resume_command [string]` - Command to run when resuming from idle
 - `pre_suspend_command [string]` - Command to run before system suspend operations
 - `monitor_media [boolean]` - Automatically detect media playback to prevent idle
-- `respect_idle_inhibitors [boolean]` - Honor wayland idle inhibitor protocols (steam/firefox)
+- `respect_idle_inhibitors [boolean]` - Honor wayland idle inhibitor protocols (Note: Firefox and Steam don't pick this up, very few apps do for video playback the `monitor_media` option is recommended)
 - `inhibit_apps [array]` - Array of application names/regex patterns to prevent idle.
 
 ### App Inhibitor Patterns
