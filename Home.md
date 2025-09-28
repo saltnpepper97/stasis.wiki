@@ -1,8 +1,7 @@
 # Welcome to the Stasis Wiki
 
 ## Quick Links
-
-[Installation Guide](../README.md#installation)  
+ 
 [Configuration Guide](../README.md#configuration)  
 [Command Line Usage](../README.md#usage)  
 [Troubleshooting](../README.md#troubleshooting)
