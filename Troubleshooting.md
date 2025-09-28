@@ -1,4 +1,3 @@
-# Troubleshooting
 ## Common Issues
 ### Stasis not detecting apps:
 - Enruse your compositor is supported (see [Supported Compositors]())
