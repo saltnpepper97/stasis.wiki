@@ -141,6 +141,29 @@ end
 - `respect_idle_inhibitors [boolean]` - Honor wayland idle inhibitor protocols (steam/firefox)
 - `inhibit_apps [array]` - Array of application names/regex patterns to prevent idle.
 
+### App Inhibitor Patterns
+
+The `inhibit_apps` array supports both literal app names and regex patterns using raw string syntax:
+
+```rune
+inhibit_apps [
+  "spotify"              # Exact match
+  "mpv"                  # Exact match
+  r".*\.exe"             # Regex: any .exe file
+  r"steam_app_\d+.*"     # Regex: Steam applications with digits
+  r"firefox.*"           # Regex: Firefox and variants
+  r"^chrome.*"           # Regex: Chrome browsers (starts with 'chrome')
+  r".*[Vv]ideo.*"        # Regex: apps containing 'Video' or 'video'
+]
+```
+
+**Regex Pattern Guidelines:**
+- Use raw string syntax: `r"pattern"` for all regex patterns
+- Escape special characters properly: `\.` for literal dots, `\d+` for digits
+- Use `.*` for wildcard matching
+- Use `^` for start-of-string and `$` for end-of-string anchors
+- Test your patterns with verbose logging to ensure they match correctly
+
 > NOTE: Stasis uses [regex](https://docs.rs/regex/latest/regex#syntax) crate for pattern matching
 
 ### Action Blocks
