@@ -2,9 +2,9 @@
 
 ## Quick Links
  
-[Configuration Guide](../README.md#configuration)  
-[Command Line Usage](../README.md#usage)  
-[Troubleshooting](../README.md#troubleshooting)
+[Configuration Guide](https://github.com/saltnpepper97/stasis/wiki/Configuration)  
+[CLI](https://github.com/saltnpepper97/stasis/wiki/CLI)  
+[Troubleshooting](https://github.com/saltnpepper97/stasis/wiki/Troubleshooting)
 
 ## What is Stasis?
 
