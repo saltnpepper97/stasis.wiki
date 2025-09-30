@@ -18,7 +18,7 @@ stasis --verbose
 ## Subcommands
 ```
 # Reload Stasis config
-stasis reload-config
+stasis reload
 
 # Stop currently running instance
 stasis stop
@@ -34,4 +34,7 @@ stasis trigger-idle
 
 # Trigger `pre-suspend-command`
 stasis trigger-pre-suspend
+
+# Get detailed printout of current config and idle info
+stasis info
 ```
