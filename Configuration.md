@@ -119,8 +119,8 @@ end
 ```
 
 ## Configuration options
-## Idle Block Configuration
-### Global variables
+### Idle Block Configuration
+#### Global variables
  Outside of the `idle:` block you can define custom global variables to use as repeat variables.
 ```rune
 default_timeout 30
@@ -133,14 +133,14 @@ idle:
 end
 ```
 
-### Top level variables
+#### Top level variables
 - `resume_command [string]` - Command to run when resuming from idle
 - `pre_suspend_command [string]` - Command to run before system suspend operations
 - `monitor_media [boolean]` - Automatically detect media playback to prevent idle
 - `respect_idle_inhibitors [boolean]` - Honor wayland idle inhibitor protocols (Note: Firefox and Steam don't pick this up, very few apps do. In order to inhibiting Stasis during video playback the `monitor_media` option is recommended)
 - `inhibit_apps [array]` - Array of application names/regex patterns to prevent idle.
 
-### App Inhibitor Patterns
+#### App Inhibitor Patterns
 
 The `inhibit_apps` array supports both literal app names and regex patterns using raw string syntax:
 
@@ -172,7 +172,7 @@ Each action block has two configurable parameters:
 
 `command` - Command to execute when execute on timeout
 
-### Pre-Defined Action Blocks
+#### Pre-Defined Action Blocks
 > Stasis comes with a set of **pre-defined** action blocks that are reserved for those specific actions. Those acion blocks are as follows:
 
 ***Lock Screen*** (`lock_screen` or `lock-screen`)
@@ -183,7 +183,7 @@ Each action block has two configurable parameters:
 
 ***Brightness*** (`brightness`)
 
-### Custom Action Blocks
+#### Custom Action Blocks
 Don't want to use the pre-defined system or just want to further extend the usage of Stasis for other purposes? That is where ***custom action blocks*** are handy. You can define an action block as follows:
 
 ```rune
