@@ -23,4 +23,11 @@
 - Check the manual: `man 5 stasis`
 - Use verbose logging to identify configuration issues
 
+### Brightness not correctly resetting:
+- Check the logs `cat ~/.cache/stasis/stasis.log` if you see something saying a warning about setting brightness you most likely need to add yourself to the `video` group
+
+```
+sudo gpasswd -a <user> video
+```
+
 > Your problem not listed here and you tried everything? Open a [bug report](https://github.com/saltnpepper97/stasis/issues/new)
