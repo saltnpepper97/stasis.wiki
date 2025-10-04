@@ -1,6 +1,6 @@
 ## Common Issues
 ### Stasis not detecting apps:
-- Ensure your compositor is supported (see [Supported Compositors]())
+- Ensure your compositor is supported (see [Supported Compositors](https://github.com/saltnpepper97/stasis#Compositor-Support))
 - Check that the app names in `inhibit_apps` match the actual application names
 - Use `stasis -v` or look in `~/.cache/stasis/stasis.log` for detailed logs on detected apps
 
