@@ -13,9 +13,6 @@ It helps you manage your session’s idle state with smart timeouts, media aware
 
 >Think of Stasis as the guardian of your Wayland session’s activity, keeping your system balanced between being active when you need it and saving power when you don’t.
 
-
-
-
 ## Supported Compositors
 Stasis integrates with each compositor's **native IPC Protocol** to detect apps and handle idle inhibition. If no officially supported compositor is found it falls back to using process detection
 
@@ -24,10 +21,15 @@ Stasis integrates with each compositor's **native IPC Protocol** to detect apps 
 | Niri | ✅ Tested & working |
 | River | ✅ Supported (process-based detection fallback) |
 | Hyprland | ✅ Supported |
-| Others | ❌ Not yet (contributions welcome!) see [CONTRIBUTING]() for details |
+| Others | ❌ Not yet (contributions welcome!) see [CONTRIBUTING](https://github.com/saltnpepper97/stasis#contributing) for details |
 
 ## Running Stasis
 ### Running Manually
+
+Stasis must be started from within a running Wayland session.
+You can start Stasis using the following command:
+
+
 ``` 
 stasis 
 ```
