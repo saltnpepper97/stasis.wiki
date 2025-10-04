@@ -1,6 +1,6 @@
 ## Common Issues
 ### Stasis not detecting apps:
-- Enruse your compositor is supported (see [Supported Compositors]())
+- Ensure your compositor is supported (see [Supported Compositors]())
 - Check that the app names in `inhibit_apps` match the actual application names
 - Use `stasis -v` or look in `~/.cache/stasis/stasis.log` for detailed logs on detected apps
 
@@ -14,7 +14,7 @@
 - Check service logs: `journalctl --user -u stasis.service`
 
 ### Configuration not reloading:
-- Use `stasis reload-config` to send reload signal to running daemon
+- Use `stasis reload` to send reload signal to running daemon
 - Check configuration syntax if reload fails
 
 ### Configuration errors:
