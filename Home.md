@@ -16,12 +16,13 @@ It helps you manage your session’s idle state with smart timeouts, media aware
 ## Supported Compositors
 Stasis integrates with each compositor's **native IPC Protocol** to detect apps and handle idle inhibition. If no officially supported compositor is found it falls back to using process detection
 
-| Compositor | Status |
-|-------------|--------|
-| Niri | ✅ Tested & working |
-| River | ✅ Supported (process-based detection fallback) |
-| Hyprland | ✅ Supported |
-| Others | ❌ Not yet (contributions welcome!) see [CONTRIBUTING](https://github.com/saltnpepper97/stasis#contributing) for details |
+| Compositor | Support Status | Notes |
+|------------|---------------|-------|
+| **Niri** | ✅ Full Support | Tested and working perfectly |
+| **Hyprland** | ✅ Full Support | Native IPC integration |
+| **labwc** | ⚠️ Limited | Process-based fallback (details below) |
+| **River** | ⚠️ Limited | Process-based fallback (details below) |
+| **Your Favorite** | 🤝 PRs Welcome | Help us expand support! |
 
 ## Running Stasis
 ### Running Manually
