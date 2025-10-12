@@ -26,8 +26,14 @@
 ### Brightness not correctly resetting:
 - Check the logs `cat ~/.cache/stasis/stasis.log` if you see something saying a warning about setting brightness you most likely need to add yourself to the `video` group
 
-```
+```sh
 sudo gpasswd -a <user> video
+```
+
+### Input timer increasing randomly
+- if you notice the idle timer counting up even while using your mouse or keyboard, ensure your user is in the `input` group:
+```sh
+sudo gpasswd -a <user> input
 ```
 
 > Your problem not listed here and you tried everything? Open a [bug report](https://github.com/saltnpepper97/stasis/issues/new)
