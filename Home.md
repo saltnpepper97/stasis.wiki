@@ -1,5 +1,14 @@
 # Welcome to the Stasis Wiki
 
+> ⚠️ **BREAKING CHANGES in Latest Release**  
+> The configuration format has been updated. Key changes:
+> - `lock-command` is now configured **inside** the `lock-screen` block (helps detect running lockscreen instances)
+> - `resume-command` is now **per-action** and optional (moved from global `idle` level into individual action blocks like `lock-screen`, `dpms`, `suspend`)
+> - `debounce-seconds` is now configurable at the top level (default remains 3s)
+>
+> See the [Configuration Guide](https://github.com/saltnpepper97/stasis/wiki/Configuration) for migration details.
+
+
 ## Quick Links
  
 [Configuration Guide](https://github.com/saltnpepper97/stasis/wiki/Configuration)  
