@@ -29,11 +29,12 @@ stasis pause
 # Resume timers
 stasis resume
 
-# Trigger all idle timers immediately
-stasis trigger-idle
+# Trigger a specific action
+stasis trigger <action>
 
-# Trigger `pre-suspend-command`
-stasis trigger-pre-suspend
+# or
+
+stasis trigger all
 
 # Get detailed printout of current config and idle info
 stasis info
@@ -45,18 +46,18 @@ stasis info
 
 ```
 General:
-  ResumeCommand      = killall waybar && waybar
   PreSuspendCommand  = notify-send 'Suspending in 3 seconds...' && sleep 3
   MonitorMedia       = true
   RespectInhibitors  = true
+  DebounceSeconds    = 4
   InhibitApps        = mpv,(regex) .*\.exe,(regex) steam_app_.*
   IdleTime           = 0s
-  Uptime             = 2s
+  Uptime             = 3s
   IdleInhibited      = false
 
 Actions:
   [Desktop]
-    desktop.dpms         Timeout=330 Kind=dpms Command="niri msg action power-off-monitors"
-    desktop.lock-screen  Timeout=300 Kind=lock_screen Command="hyprlock"
+    desktop.dpms         Timeout=330 Kind=dpms Command="niri msg action power-off-monitors" ResumeCommand="niri msg actions power-on-monitors"
+    desktop.lock-screen  Timeout=300 Kind=lock_screen Command="hyprlock && pkill waybar && waybar" LockCommand="hyprlock" ResumeCommand="notify-send 'Welcome Back dustin'"
     desktop.suspend      Timeout=1800 Kind=suspend Command="systemctl suspend"
 ```
