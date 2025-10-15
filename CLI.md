@@ -29,7 +29,7 @@ stasis pause
 # Resume timers
 stasis resume
 
-# Trigger a specific action
+# Trigger a specific action (i.e. lock-screen/lock_screen, suspend, mycustomblock, etc.)
 stasis trigger <action>
 
 # or
