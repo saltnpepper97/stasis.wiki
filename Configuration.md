@@ -28,7 +28,8 @@ end
 **New format:**
 ```rune
 idle:
-  pre-suspend-command "notify-send 'Suspending'"  # ✅ Now kebab-case
+  ignore_remote_media ✅ This stops KDEConnect and other apps who play connected media from triggering timer pauses
+  pre-suspend-command "notify-send 'Suspending'"  # ✅ Now kebab-case or snake_case
   debounce-seconds 4  # ✅ Now configurable (optional, default is 3)
   
   lock-screen:
