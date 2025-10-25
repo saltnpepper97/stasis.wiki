@@ -121,22 +121,22 @@ stasis:
     end
 
     lock_screen:
-      timeout 300
+      timeout 120
       command "swaylock"
     end
 
-    dpms:
-      timeout 300
-      command "niri msg action power-off-monitors"
-    end
-
     brightness:
-      timeout 10
+      timeout 5
       command "brightnessctl set 30%"
     end
 
+    dpms:
+      timeout 5
+      command "niri msg action power-off-monitors"
+    end
+
     suspend:
-      timeout 1200
+      timeout 120
       command "systemctl suspend"
     end
   end
