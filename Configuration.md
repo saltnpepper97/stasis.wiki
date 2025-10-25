@@ -71,7 +71,7 @@ stasis:
   end
 
   dpms:
-    timeout 330
+    timeout 60
     command "niri msg action power-off-monitors"
     resume-command "niri msg action power-on-monitors"
   end
@@ -85,27 +85,33 @@ stasis:
   # Laptop-only AC actions
   on_ac:
 
+    # Step 1: Adjust brightness (instant)
+    # define it first so it does not retrigger later
+    custom-brightness-instant:
+      timeout 0
+      command "brightnessctl set 100%"
+    end
+
     # Step 1: Ensure screen is locked
     lock_screen:
       timeout 300
       command "swaylock"
     end
 
-    # Step 2: Turn off monitors after locking
-    dpms:
-      timeout 300
-      command "niri msg action power-off-monitors"
+    brightness:
+      timeout 10
+      command "brightnessctl set 30%"
     end
 
-    # Step 3: Adjust brightness (instant)
-    brightness:
-      timeout 0
-      command "brightnessctl set 100%"
+    # Step 2: Turn off monitors after dropping brightness
+    dpms:
+      timeout 60
+      command "niri msg action power-off-monitors"
     end
 
     # Step 4: Suspend after idle period
     suspend:
-      timeout 1800
+      timeout 300
       command "systemctl suspend"
     end
 
@@ -133,7 +139,7 @@ stasis:
 
     # Step 3: Reduce brightness
     brightness:
-      timeout 300
+      timeout 10
       command "brightnessctl set 30%"
     end
 
@@ -288,27 +294,32 @@ stasis:
 
   # Laptop-only battery actions
   on_battery:
+    custom-instant-brightness:
+      timeout 0
+      command "brightnessctl set 60%"
+    end
+    
     lock-screen:
       command "swaylock"
       lock-command "swaylock"
-      timeout 300
+      timeout 180
       resume-command "notify-send 'Unlocked (Battery)'"
+    end
+
+    brightness:
+      timeout 10
+      command "brightnessctl set 30%"
     end
 
     dpms:
       command "niri msg action power-off-monitors"
-      timeout 300
+      timeout 10
       resume-command "niri msg action power-on-monitors"
-    end
-
-    brightness:
-      command "brightnessctl set 30%"
-      timeout 0
     end
 
     suspend:
       command "systemctl suspend"
-      timeout 1200
+      timeout 300
     end
   end
 end
