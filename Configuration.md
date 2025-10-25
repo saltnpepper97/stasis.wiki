@@ -253,6 +253,11 @@ stasis:
   
   # Laptop-only AC actions
   on_ac:
+    custom-instant-brightness:
+      timeout 0
+      command "brightnessctl set 60%"
+    end
+
     lock-screen:
       command "swaylock"
       lock-command "swaylock"
@@ -260,20 +265,20 @@ stasis:
       resume-command "notify-send 'Unlocked (AC)'"
     end
 
-    dpms:
-      command "niri msg action power-off-monitors"
-      timeout 300
-      resume-command "niri msg action power-on-monitors"
+    brightness:
+      timeout 10
+      command "brightnessctl set 100%"
     end
 
-    brightness:
-      command "brightnessctl set 100%"
-      timeout 0
+    dpms:
+      command "niri msg action power-off-monitors"
+      timeout 60
+      resume-command "niri msg action power-on-monitors"
     end
 
     suspend:
       command "systemctl suspend"
-      timeout 1800
+      timeout 300
     end
   end
 
@@ -287,24 +292,24 @@ stasis:
     lock-screen:
       command "swaylock"
       lock-command "swaylock"
-      timeout 180
+      timeout 120
       resume-command "notify-send 'Unlocked (Battery)'"
     end
 
     brightness:
-      timeout 10
+      timeout 5
       command "brightnessctl set 30%"
     end
 
     dpms:
       command "niri msg action power-off-monitors"
-      timeout 10
+      timeout 5
       resume-command "niri msg action power-on-monitors"
     end
 
     suspend:
       command "systemctl suspend"
-      timeout 300
+      timeout 60
     end
   end
 end
