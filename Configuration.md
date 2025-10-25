@@ -1,51 +1,13 @@
 # Configuration Guide
 
 > ⚠️ **BREAKING CHANGES in Latest Release**  
-> The configuration format has been significantly updated:
-> - **`lock-command`** is now configured inside the `lock-screen` block (helps Stasis detect running lockscreen instances)
-> - **`resume-command`** is now per-action and optional (moved from global `idle` level into individual action blocks)
-> - **`debounce-seconds`** is now configurable at the top `idle` level (default is 3s, previously hardcoded to 3s)
-> - **Global `resume_command`** has been removed - use per-action `resume-command` instead
-> - **`pre_suspend_command`** is now **`pre-suspend-command`** (kebab-case)
+> The configuration format has been updated significantly. Key changes:
+> - The `idle ... end` block is now renamed to **`stasis ... end`**  
+> - Config execution now happens **in order**, and **timeouts are per-step** instead of global  
+> - New top-level actions for lid events: `lid_close_action` and `lid_open_action`
 >
-> See the migration example below to update your config.
-
+> See the [Configuration Guide](https://github.com/saltnpepper97/stasis/wiki/Configuration) for detailed migration instructions.
 ## Migration Example
-
-**Old format:**
-```rune
-idle:
-  resume_command "systemctl resume-sessions"  # ❌ No longer supported
-  pre_suspend_command "notify-send 'Suspending'"
-  
-  lock_screen:
-    timeout = 300
-    command "swaylock"  # ❌ No lock-command specified
-  end
-end
-```
-
-**New format:**
-```rune
-idle:
-  ignore_remote_media ✅ This stops KDEConnect and other apps who play connected media from triggering timer pauses
-  pre-suspend-command "notify-send 'Suspending'"  # ✅ Now kebab-case or snake_case
-  debounce-seconds 4  # ✅ Now configurable (optional, default is 3)
-  
-  lock-screen:
-    timeout = 300
-    command "swaylock"
-    lock-command "swaylock"  # ✅ Required for lock detection
-    resume-command "notify-send 'Welcome back!'"  # ✅ Per-action resume
-  end
-  
-  dpms:
-    timeout = 330
-    command "niri msg action power-off-monitors"
-    resume-command "niri msg action power-on-monitors"  # ✅ Per-action resume
-  end
-end
-```
 
 ---
 
@@ -76,36 +38,116 @@ Create the configuration file at `~/.config/stasis/stasis.rune` and copy this:
 @author "Dustin Pilgrim"
 @description "Stasis configuration file"
 
-idle:
-  monitor-media true
-  respect-idle-inhibitors true
-  pre-suspend-command None
-  debounce-seconds 4
-  
+# Default timeout for apps (in seconds)
+app_default_timeout 300
+
+#
+# Stasis configuration
+#
+stasis:
+  pre_suspend_command "hyprlock"
+  monitor_media true
+  ignore_remote_media true
+  respect_idle_inhibitors true
+  #lid_close_action "lock-screen"
+  #lid_open_actoin "wake"
+  # Debounce: default is 3s; can be customized if needed
+  # debounce-seconds 4
+
   inhibit_apps [
-    "mpv",
-    r".*\.exe",
-    r"steam_app_.*",
-    r"DUSK.*"
+    "vlc"
+    "Spotify"
+    "mpv"
+    r".*\.exe"
+    r"steam_app_.*"
+    r"firefox.*"
   ]
-  
-  lock-screen:
-    lock-command "hyprlock"
-    timeout = 5
-    command "hyprlock"
+
+  # Desktop-only idle actions (applies to all devices)
+  lock_screen:
+    timeout 300
+    command "swaylock"
     resume-command "notify-send 'Welcome Back $env.USER!'"
   end
-  
+
   dpms:
-    timeout = 10
+    timeout 330
     command "niri msg action power-off-monitors"
     resume-command "niri msg action power-on-monitors"
   end
-  
+
   suspend:
-    timeout 15
+    timeout 1800
     command "systemctl suspend"
     resume-command None
+  end
+
+  # Laptop-only AC actions
+  on_ac:
+
+    # Step 1: Ensure screen is locked
+    lock_screen:
+      timeout 300
+      command "swaylock"
+    end
+
+    # Step 2: Turn off monitors after locking
+    dpms:
+      timeout 300
+      command "niri msg action power-off-monitors"
+    end
+
+    # Step 3: Adjust brightness (instant)
+    brightness:
+      timeout 0
+      command "brightnessctl set 100%"
+    end
+
+    # Step 4: Suspend after idle period
+    suspend:
+      timeout 1800
+      command "systemctl suspend"
+    end
+
+    # Step 5: Custom AC action
+    custom:
+      timeout 300
+      command "notify-send 'AC mode custom action'"
+    end
+  end
+
+  # Laptop-only battery actions
+  on_battery:
+
+    # Step 1: Lock screen
+    lock_screen:
+      timeout 300
+      command "swaylock"
+    end
+
+    # Step 2: Turn off monitors
+    dpms:
+      timeout 300
+      command "niri msg action power-off-monitors"
+    end
+
+    # Step 3: Reduce brightness
+    brightness:
+      timeout 300
+      command "brightnessctl set 30%"
+    end
+
+    # Step 4: Suspend sooner than AC
+    suspend:
+      timeout 1200
+      command "systemctl suspend"
+    end
+
+    # Step 5: Custom battery action
+    custom:
+      timeout 300
+      command "notify-send 'Battery mode custom action'"
+    end
   end
 end
 ```
@@ -118,7 +160,7 @@ end
 Outside of the `idle:` block you can define custom global variables to use as repeat variables.
 ```rune
 default_timeout 30
-idle:
+stasis:
   ...
   lock-screen:
     timeout: default_timeout
@@ -183,7 +225,7 @@ Each action block has the following configurable parameters:
 Don't want to use the pre-defined system or just want to further extend the usage of Stasis for other purposes? That is where **custom action blocks** are handy. You can define an action block as follows:
 
 ```rune
-idle:
+stasis:
   ...
   hibernate:
     timeout 3600  # 1 hour
@@ -214,7 +256,7 @@ end
 Stasis supports separate configurations for AC power and battery modes on laptops:
 
 ```rune
-idle:
+stasis:
   monitor-media true
   respect-idle-inhibitors true
   
@@ -278,7 +320,7 @@ end
 
 **Null values:** Both `null` and `None` are accepted and treated as no value. Of course you could just remove the config values altogether as well.
 ```rune
-idle:
+stasis:
   pre-suspend-command None
   debounce-seconds null
 end
@@ -286,7 +328,7 @@ end
 
 **Empty arrays:** are valid:
 ```rune
-idle:
+stasis:
   inhibit_apps []
 end
 ```
