@@ -49,9 +49,9 @@ stasis:
   monitor_media true
   ignore_remote_media true
   respect_idle_inhibitors true
-  #lid_close_action "lock-screen"
-  #lid_open_actoin "wake"
-  # Debounce: default is 3s; can be customized if needed
+  #lid_close_action "lock-screen" (lock-screen | suspend | custom | ignore)
+  #lid_open_action "wake" (wake | custom | ignore)
+  # debounce: default is 3s; can be customized if needed
   # debounce-seconds 4
 
   inhibit_apps [
@@ -63,7 +63,7 @@ stasis:
     r"firefox.*"
   ]
 
-  # Desktop-only idle actions (applies to all devices)
+  # desktop-only idle actions (applies to all devices)
   lock_screen:
     timeout 300
     command "swaylock"
@@ -82,7 +82,7 @@ stasis:
     resume-command None
   end
 
-  # Laptop-only AC actions
+  # laptop-only AC actions
   on_ac:
 
     # Step 1: Adjust brightness (instant)
@@ -92,7 +92,6 @@ stasis:
       command "brightnessctl set 100%"
     end
 
-    # Step 1: Ensure screen is locked
     lock_screen:
       timeout 300
       command "swaylock"
@@ -103,56 +102,42 @@ stasis:
       command "brightnessctl set 30%"
     end
 
-    # Step 2: Turn off monitors after dropping brightness
     dpms:
       timeout 60
       command "niri msg action power-off-monitors"
     end
 
-    # Step 4: Suspend after idle period
     suspend:
       timeout 300
       command "systemctl suspend"
-    end
-
-    # Step 5: Custom AC action
-    custom:
-      timeout 300
-      command "notify-send 'AC mode custom action'"
     end
   end
 
   # Laptop-only battery actions
   on_battery:
+    custom-brightness-instant:
+      timeout 0
+      command "brightnessctl set 100%"
+    end
 
-    # Step 1: Lock screen
     lock_screen:
       timeout 300
       command "swaylock"
     end
 
-    # Step 2: Turn off monitors
     dpms:
       timeout 300
       command "niri msg action power-off-monitors"
     end
 
-    # Step 3: Reduce brightness
     brightness:
       timeout 10
       command "brightnessctl set 30%"
     end
 
-    # Step 4: Suspend sooner than AC
     suspend:
       timeout 1200
       command "systemctl suspend"
-    end
-
-    # Step 5: Custom battery action
-    custom:
-      timeout 300
-      command "notify-send 'Battery mode custom action'"
     end
   end
 end
