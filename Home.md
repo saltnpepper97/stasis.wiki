@@ -35,6 +35,27 @@ Stasis integrates with each compositor's **native IPC Protocol** to detect apps 
 ## Running Stasis
 ### Running Manually
 
+**NOTE:** Before you begin, please make sure you are part of the `input` group.
+
+to check whether you are a part of the `input` group run this following command in
+your terminal:
+
+```
+groups $USER
+```
+
+if you get something like 
+
+```
+dustin : dustin wheel audio input storage video
+```
+
+you are good to go. If `input` does not show up like above run
+
+```
+sudo usermod -a -G input $USER
+```
+
 Stasis must be started from within a running Wayland session.
 You can start Stasis using the following command:
 
