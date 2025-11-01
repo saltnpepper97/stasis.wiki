@@ -28,7 +28,7 @@ Stasis integrates with each compositor's **native IPC Protocol** to detect apps 
 ## Quick Start
 ### Running Manually
 
-**NOTE:** Before you begin, please make sure you are part of the `input` group.
+**IMPORTANT:** Before you begin, please make sure you are part of the `input` group.
 
 to check whether you are a part of the `input` group run this following command in
 your terminal:
