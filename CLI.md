@@ -45,19 +45,25 @@ stasis info
 ### Example printout
 
 ```
-General:
-  PreSuspendCommand  = notify-send 'Suspending in 3 seconds...' && sleep 3
-  MonitorMedia       = true
-  RespectInhibitors  = true
-  DebounceSeconds    = 4
-  InhibitApps        = mpv,(regex) .*\.exe,(regex) steam_app_.*
+Status:
   IdleTime           = 0s
-  Uptime             = 3s
+  Uptime             = 44m 41s
   IdleInhibited      = false
+  ManuallyInhibited  = false
+
+Config:
+  PreSuspendCommand  = -
+  MonitorMedia       = true
+  IgnoreRemoteMedia  = true
+  RespectInhibitors  = true
+  DebounceSeconds    = 5
+  LidCloseAction     = ignore
+  LidOpenAction      = ignore
+  InhibitApps        = mpv,(regex) .*\.exe,(regex) steam_app_.*
 
 Actions:
   [Desktop]
-    desktop.dpms         Timeout=330 Kind=dpms Command="niri msg action power-off-monitors" ResumeCommand="niri msg actions power-on-monitors"
-    desktop.lock-screen  Timeout=300 Kind=lock_screen Command="hyprlock && pkill waybar && waybar" LockCommand="hyprlock" ResumeCommand="notify-send 'Welcome Back dustin'"
-    desktop.suspend      Timeout=1800 Kind=suspend Command="systemctl suspend"
+    lock-screen          Timeout=300 Kind=lock_screen Command="hyprlock" ResumeCommand="notify-send 'Welcome Back dustin'"
+    dpms                 Timeout=60 Kind=dpms Command="niri msg action power-off-monitors" ResumeCommand="niri msg action power-on-monitors"
+    suspend              Timeout=1800 Kind=suspend Command="systemctl suspend"
 ```
