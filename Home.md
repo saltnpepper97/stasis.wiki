@@ -12,7 +12,9 @@
  
 [Configuration Guide](https://github.com/saltnpepper97/stasis/wiki/Configuration)  
 [CLI](https://github.com/saltnpepper97/stasis/wiki/CLI)  
+[Waybar](https://github.com/saltnpepper97/stasis/wiki/Waybar)
 [Troubleshooting](https://github.com/saltnpepper97/stasis/wiki/Troubleshooting)
+
 
 ## What is Stasis?
 
