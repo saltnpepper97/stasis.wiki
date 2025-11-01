@@ -43,7 +43,7 @@ if you get something like
 dustin : dustin wheel audio input storage video
 ```
 
-you are good to go. If `input` does not show up like above run
+you are good to go. If `input` does not show up like above, run the following command:
 
 ```
 sudo usermod -a -G input $USER
