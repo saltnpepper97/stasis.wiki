@@ -23,7 +23,7 @@ Below I have provided an example custom module for waybar:
 }
 ```
 
-or you can just display if you don't want icons
+or you can just display text if you don't want icons
 
 ```jsonc
 "custom/stasis": {
