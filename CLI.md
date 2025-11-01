@@ -29,6 +29,9 @@ stasis pause
 # Resume timers
 stasis resume
 
+# List available actions
+stasis list-actions
+
 # Trigger a specific action (i.e. lock-screen/lock_screen, suspend, mycustomblock, etc.)
 stasis trigger <action>
 
