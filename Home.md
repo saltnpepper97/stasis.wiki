@@ -1,13 +1,5 @@
 # Welcome to the Stasis Wiki
 
-> ⚠️ **BREAKING CHANGES in Latest Release**  
-> The configuration format has been updated significantly. Key changes:
-> - The `idle ... end` block is now renamed to **`stasis ... end`**  
-> - Config execution now happens **in order**, and **timeouts are per-step** instead of global  
-> - New top-level actions for lid events: `lid_close_action` and `lid_open_action`
->
-> See the [Configuration Guide](https://github.com/saltnpepper97/stasis/wiki/Configuration) for detailed migration instructions.
-
 ## Quick Links
  
 [Configuration Guide](https://github.com/saltnpepper97/stasis/wiki/Configuration)  
